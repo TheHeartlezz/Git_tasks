@@ -28,7 +28,7 @@ def is_cyrillic(name_item: str) -> bool:
 
     return bool(re.search('[а-яА-Я]', name_item))
 
-def filter_russian_names(names_list: list) -> list:
+def filter_rus_names(names_list: list) -> list:
     """Фильтрация имен написанных кириллицей"""
     rus_name_list = []
     for name_item in names_list:
@@ -36,6 +36,14 @@ def filter_russian_names(names_list: list) -> list:
             rus_name_list.append(name_item)
     return rus_name_list
 
+
+def filter_eng_names(names_list: list) -> list:
+    """Фильтрация имен написанных латиницей"""
+    eng_name_list = []
+    for name_item in names_list:
+        if not is_cyrillic(name_item):
+            eng_name_list.append(name_item)
+    return eng_name_list
 
 def save_to_file(file_name: str, data: str) -> None:
     """Запись данных в файл"""
@@ -48,5 +56,7 @@ if __name__ == "__main__":
    cleared_names = name_processing("names.txt")
    # for name in cleared_names:
    #     print(name)
-   filtered_names = filter_russian_names(cleared_names)
-   save_to_file('russian_names.txt', '\n'.join(filtered_names))
+   rus_names = filter_rus_names(cleared_names)
+   eng_names = filter_eng_names(cleared_names)
+   save_to_file('rus_names.txt', '\n'.join(rus_names))
+   save_to_file('eng_names.txt', '\n'.join(eng_names))
