@@ -4,6 +4,9 @@
 #
 # PROJECT_PATH = os.path.dirname(__file__)
 # file_path = path_construct(PROJECT_PATH)
+import re
+
+
 def name_processing(file_name: str) -> list:
     """Фунция получает имя файла в качестве аргумента и возвращает
     список имен"""
@@ -20,7 +23,27 @@ def name_processing(file_name: str) -> list:
     return cleared_name_list
 
 
+def is_cyrillic(name_item: str) -> bool:
+    """Проверка на кириллическость"""
+
+    return bool(re.search('[а-яА-Я]', name_item))
+
+def filter_russian_names(names_list: list) -> list:
+    """Фильтрация имен написанных кириллицей"""
+    rus_name_list = []
+    for name_item in names_list:
+        if is_cyrillic(name_item):
+            rus_name_list.append(name_item)
+    return rus_name_list
+
+
+    pass
+
+
+
+
 if __name__ == "__main__":
    cleared_names = name_processing("names.txt")
-   for name in cleared_names:
-       print(name)
+   # for name in cleared_names:
+   #     print(name)
+   print(filter_russian_names(cleared_names))
